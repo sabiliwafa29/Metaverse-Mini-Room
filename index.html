@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaverse Mini Room - Web XR + Web3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+            <p>Loading Metaverse...</p>
+        </div>
+    </div>
+
+    <!-- Main UI -->
+    <div id="ui-container">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <div class="logo">
+                <span class="logo-icon">🌐</span>
+                <span>Metaverse Mini Room</span>
+            </div>
+            <div id="wallet-section">
+                <button id="connect-wallet" class="btn btn-primary">
+                    <span class="wallet-icon">👛</span>
+                    Connect Wallet
+                </button>
+                <div id="wallet-info" class="hidden">
+                    <span id="wallet-address"></span>
+                    <span id="wallet-balance"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Panel - NFT Inventory -->
+        <div id="side-panel" class="panel">
+            <div class="panel-header">
+                <h3>📦 My NFT Assets</h3>
+                <button id="toggle-panel" class="btn-icon">◀</button>
+            </div>
+            <div id="nft-inventory">
+                <div class="nft-category">
+                    <h4>🎭 Avatars</h4>
+                    <div id="avatar-nfts" class="nft-grid"></div>
+                </div>
+                <div class="nft-category">
+                    <h4>👕 Wearables</h4>
+                    <div id="wearable-nfts" class="nft-grid"></div>
+                </div>
+                <div class="nft-category">
+                    <h4>🪑 Furniture</h4>
+                    <div id="furniture-nfts" class="nft-grid"></div>
+                </div>
+                <div class="nft-category">
+                    <h4>🖼️ Art</h4>
+                    <div id="art-nfts" class="nft-grid"></div>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <button id="mint-nft" class="btn btn-secondary">
+                    ✨ Mint New NFT
+                </button>
+            </div>
+        </div>
+
+        <!-- Avatar Customization Panel -->
+        <div id="avatar-panel" class="panel hidden">
+            <div class="panel-header">
+                <h3>🎨 Avatar Customization</h3>
+                <button id="close-avatar-panel" class="btn-icon">✕</button>
+            </div>
+            <div id="avatar-options">
+                <div class="option-group">
+                    <label>Skin Color</label>
+                    <div class="color-picker" id="skin-colors"></div>
+                </div>
+                <div class="option-group">
+                    <label>Hair Style</label>
+                    <div class="style-picker" id="hair-styles"></div>
+                </div>
+                <div class="option-group">
+                    <label>Outfit</label>
+                    <div class="style-picker" id="outfits"></div>
+                </div>
+            </div>
+            <button id="save-avatar" class="btn btn-primary">Save as NFT</button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div id="bottom-controls">
+            <div class="control-group">
+                <button id="btn-customize" class="btn-control" title="Customize Avatar">
+                    🎨
+                </button>
+                <button id="btn-inventory" class="btn-control" title="Toggle Inventory">
+                    📦
+                </button>
+                <button id="btn-vr" class="btn-control" title="Enter VR Mode">
+                    🥽
+                </button>
+                <button id="btn-fullscreen" class="btn-control" title="Fullscreen">
+                    ⛶
+                </button>
+            </div>
+            <div class="movement-hint">
+                <span>WASD / Arrow Keys to move | Mouse to look around</span>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="hidden">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Mint NFT Modal -->
+    <div id="mint-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✨ Mint New NFT</h3>
+                <button id="close-mint-modal" class="btn-icon">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>NFT Type</label>
+                    <select id="nft-type">
+                        <option value="avatar">🎭 Avatar</option>
+                        <option value="wearable">👕 Wearable</option>
+                        <option value="furniture">🪑 Furniture</option>
+                        <option value="art">🖼️ Art</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="nft-name" placeholder="My Awesome NFT">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="nft-description" placeholder="Describe your NFT..."></textarea>
+                </div>
+                <div class="mint-preview">
+                    <div id="preview-3d"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-mint" class="btn btn-primary">
+                    🚀 Mint NFT (0.01 ETH)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

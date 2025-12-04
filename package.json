@@ -1,0 +1,28 @@
+{
+  "name": "metaverse-mini-room",
+  "version": "1.0.0",
+  "description": "Mini Metaverse Room with WebXR and Web3 NFT integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "metaverse",
+    "webxr",
+    "web3",
+    "nft",
+    "3d",
+    "avatar"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "three": "^0.159.0",
+    "ethers": "^6.9.0"
+  }
+}

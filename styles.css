@@ -1,0 +1,732 @@
+/* ===== CSS Variables ===== */
+:root {
+    --primary-color: #00ffff;
+    --secondary-color: #ff00ff;
+    --accent-color: #ffff00;
+    --bg-dark: #0d0d1a;
+    --bg-medium: #1a1a2e;
+    --bg-light: #2d2d44;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0c0;
+    --success: #00ff88;
+    --error: #ff4444;
+    --warning: #ffaa00;
+    --panel-bg: rgba(26, 26, 46, 0.95);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ===== Loading Screen ===== */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader p {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    animation: pulse 1.5s infinite;
+}
+
+/* 3D Cube Animation */
+.cube {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateCube 2s infinite linear;
+    margin: 0 auto;
+}
+
+.cube .face {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--primary-color);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.cube .front { transform: translateZ(30px); }
+.cube .back { transform: translateZ(-30px) rotateY(180deg); }
+.cube .right { transform: translateX(30px) rotateY(90deg); }
+.cube .left { transform: translateX(-30px) rotateY(-90deg); }
+.cube .top { transform: translateY(-30px) rotateX(90deg); }
+.cube .bottom { transform: translateY(30px) rotateX(-90deg); }
+
+@keyframes rotateCube {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== Canvas Container ===== */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#canvas-container canvas {
+    display: block;
+}
+
+/* ===== UI Container ===== */
+#ui-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+#ui-container > * {
+    pointer-events: auto;
+}
+
+/* ===== Top Bar ===== */
+#top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--panel-bg), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+#wallet-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--bg-light);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--primary-color);
+}
+
+#wallet-address {
+    font-family: monospace;
+    color: var(--primary-color);
+}
+
+#wallet-balance {
+    color: var(--success);
+    font-weight: bold;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: var(--bg-light);
+    color: var(--text-primary);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    color: var(--primary-color);
+}
+
+/* ===== Side Panel ===== */
+#side-panel {
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    width: 280px;
+    max-height: calc(100vh - 160px);
+    background: var(--panel-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+#side-panel.collapsed {
+    width: 50px;
+}
+
+#side-panel.collapsed .panel-header h3,
+#side-panel.collapsed #nft-inventory,
+#side-panel.collapsed .panel-footer {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.panel-header h3 {
+    font-size: 1rem;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+#nft-inventory {
+    padding: 10px;
+    overflow-y: auto;
+    max-height: calc(100vh - 300px);
+}
+
+.nft-category {
+    margin-bottom: 15px;
+}
+
+.nft-category h4 {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.nft-card {
+    background: var(--bg-light);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.nft-card:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.nft-image {
+    aspect-ratio: 1;
+    background: var(--bg-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nft-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nft-info {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nft-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nft-id {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+.no-nfts {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 20px;
+}
+
+.panel-footer {
+    padding: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-footer .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ===== Avatar Panel ===== */
+#avatar-panel {
+    position: absolute;
+    top: 70px;
+    left: 10px;
+    width: 280px;
+    background: var(--panel-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+#avatar-options {
+    padding: 15px;
+}
+
+.option-group {
+    margin-bottom: 15px;
+}
+
+.option-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.color-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.color-btn:hover,
+.color-btn.selected {
+    border-color: var(--text-primary);
+    transform: scale(1.15);
+}
+
+.style-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.style-btn {
+    padding: 8px 12px;
+    background: var(--bg-light);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+}
+
+.style-btn:hover,
+.style-btn.selected {
+    border-color: var(--secondary-color);
+    background: rgba(255, 0, 255, 0.2);
+}
+
+.style-btn span:first-child {
+    font-size: 1.2rem;
+}
+
+#avatar-panel .btn-primary {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* ===== Bottom Controls ===== */
+#bottom-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group {
+    display: flex;
+    gap: 10px;
+    background: var(--panel-bg);
+    padding: 10px 15px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-control {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--bg-light);
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-control:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.movement-hint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 15px;
+}
+
+/* ===== Modal ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--bg-medium);
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+    color: var(--primary-color);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-group select,
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-group select:focus,
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.mint-preview {
+    background: var(--bg-light);
+    border-radius: 8px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 15px;
+    font-size: 1rem;
+}
+
+/* ===== Notification ===== */
+#notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-medium);
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: 1px solid var(--success);
+    color: var(--success);
+    font-weight: 500;
+    z-index: 1001;
+    animation: slideUp 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+}
+
+#notification.hidden {
+    display: none;
+}
+
+#notification.error {
+    border-color: var(--error);
+    color: var(--error);
+    box-shadow: 0 5px 20px rgba(255, 68, 68, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== Hidden utility ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-light);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* ===== VR Button Override ===== */
+#vr-button {
+    position: fixed !important;
+    bottom: 80px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    #side-panel {
+        width: 100%;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        max-height: 50vh;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    #side-panel.collapsed {
+        width: 100%;
+        max-height: 60px;
+    }
+    
+    #avatar-panel {
+        width: 100%;
+        left: 0;
+        top: auto;
+        bottom: 0;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .nft-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    #top-bar {
+        padding: 0 10px;
+    }
+    
+    .logo span:last-child {
+        display: none;
+    }
+    
+    .btn-control {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .movement-hint {
+        display: none;
+    }
+}
+
+/* ===== Selection Highlight ===== */
+::selection {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
